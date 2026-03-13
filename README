@@ -1,0 +1,63 @@
+# Portfolio Analyzer
+
+A **Python CLI tool** to analyze a small portfolio of assets for **variance, Sharpe ratio, and maximum drawdown** using **functional programming principles**.
+
+---
+
+## Features
+
+- Immutable, pure functions  
+- Higher-order functions (`map`, `reduce`, comprehensions)  
+- Composable pipeline: load → portfolio returns → metrics → optional visualization  
+- CLI input for asset weights  
+- Unit tests for edge cases (zero returns, missing data, invalid weights)
+
+---
+
+## Requirements
+
+- Python 3.8+  
+- NumPy  
+- pytest (for tests)  
+- Matplotlib (optional, for plots)
+
+Install dependencies:
+
+```bash
+pip install numpy pytest matplotlib
+```
+
+---
+
+## Usage
+
+Run the CLI with a CSV and weights:
+
+```bash
+python3 cli.py --file sample_returns.csv --weights 0.2,0.2,0.2,0.2,0.1,0.1
+```
+
+Example Output:
+
+```bash
+{
+  "variance": 1.77e-05,
+  "sharpe_ratio": 0.14,
+  "max_drawdown": -0.042
+}
+```
+
+---
+
+## Running Tests
+
+The project includes unit tests for core functions and edge cases:
+```bash
+pytest
+```
+
+Example Output:
+```bash
+collected 7 items
+tests/test_portfolio.py ....... [100%]
+```
